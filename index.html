@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accents & Curves | Millinery & Fashion Accessories | Accra</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 10rem 4rem 6rem 6rem;
+    position: relative; z-index: 2;
+  }
+  .hero-eyebrow {
+    font-size: 0.7rem; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.5rem;
+  }
+  .hero-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2.8rem, 5vw, 5.5rem);
+    line-height: 1.05; font-weight: 700; color: var(--cream); margin-bottom: 0.3rem;
+  }
+  .hero-title em {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; color: var(--gold); font-size: 1.15em;
+  }
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-style: italic;
+    color: rgba(250,246,238,0.6); margin-bottom: 2.5rem; line-height: 1.6;
+  }
+  .hero-desc {
+    font-size: 0.88rem; line-height: 1.9;
+    color: rgba(250,246,238,0.65); max-width: 420px; margin-bottom: 3rem;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .hero-since {
+    position: absolute; bottom: 3rem; left: 6rem;
+    font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: rgba(250,246,238,0.3);
+  }
+  .hero-right { position: relative; overflow: hidden; }
+  .hero-mosaic {
+    position: absolute; inset: 0;
+    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 3px;
+  }
+  .hero-mosaic img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.8s ease;
+  }
+  .hero-mosaic img:hover { transform: scale(1.04); }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to right, var(--dark) 0%, transparent 30%),
+                linear-gradient(to top, rgba(26,18,8,0.5) 0%, transparent 40%);
+    pointer-events: none;
+  }
+
+  /* ── STATS STRIP ── */
+  .stats-strip {
+    background: var(--dark-2);
+    padding: 3rem 6rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    border-top: 1px solid rgba(201,168,76,0.1);
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Cinzel', serif;
+    font-size: 2.5rem; color: var(--gold); line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(250,246,238,0.45); margin-top: 0.4rem;
+  }
+
+  /* ── FEATURED SECTION ── */
+  .featured {
+    background: var(--dark);
+    padding: 7rem 6rem;
+  }
+  .featured-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 4rem;
+  }
+  .featured-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+  }
+  .feat-card {
+    position: relative; overflow: hidden; cursor: pointer;
+    aspect-ratio: 3/4;
+    text-decoration: none;
+  }
+  .feat-card img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.7s ease; display: block;
+  }
+  .feat-card:hover img { transform: scale(1.08); }
+  .feat-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(26,18,8,0.92) 0%, transparent 55%);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 2rem; opacity: 0; transition: opacity 0.4s;
+  }
+  .feat-card:hover .feat-overlay { opacity: 1; }
+  .feat-cat {
+    font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.4rem;
+  }
+  .feat-name {
+    font-family: 'Cinzel', serif; font-size: 1rem; color: var(--cream);
+  }
+  .feat-cta {
+    margin-top: 0.6rem; font-size: 0.65rem; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--gold);
+  }
+
+  /* ── TESTIMONIAL ── */
+  .testimonial {
+    background: var(--dark-3);
+    text-align: center; padding: 7rem 12rem; position: relative; overflow: hidden;
+  }
+  .testimonial::before {
+    content: '"';
+    position: absolute; top: -2rem; left: 50%; transform: translateX(-50%);
+    font-family: 'Cormorant Garamond', serif; font-size: 25rem;
+    color: rgba(201,168,76,0.04); line-height: 1; pointer-events: none;
+  }
+  .quote-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.3rem, 2.5vw, 2rem);
+    font-style: italic; line-height: 1.7; color: var(--cream);
+    margin-bottom: 2rem; position: relative; z-index: 1;
+  }
+  .quote-author {
+    font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold);
+  }
+  .stars { color: var(--gold); font-size: 1rem; margin-bottom: 2rem; letter-spacing: 0.2em; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 8rem 1.5rem 3rem; }
+    .hero-right { height: 70vw; position: relative; }
+    .hero-since { left: 1.5rem; bottom: 1.5rem; }
+
+    .stats-strip { grid-template-columns: 1fr; padding: 2.5rem 1.5rem; gap: 1.5rem; }
+    .featured { padding: 4rem 1.5rem; }
+    .featured-header { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+    .featured-grid { grid-template-columns: 1fr 1fr; }
+    .testimonial { padding: 5rem 1.5rem; }
+  }
+
+  @media (max-width: 500px) {
+    .featured-grid { grid-template-columns: 1fr; }
+    .feat-overlay { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">ACCENTS <span>&amp;</span> CURVES</a>
+  <ul class="nav-links">
+    <li><a href="about.html">Our Story</a></li>
+    <li><a href="collection.html">Collection</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Order Now</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html">Home</a>
+  <div class="mobile-divider"></div>
+  <a href="about.html">Our Story</a>
+  <a href="collection.html">Collection</a>
+  <a href="services.html">Services</a>
+  <a href="contact.html">Contact</a>
+  <div class="mobile-divider"></div>
+  <a href="contact.html" class="mobile-cta">Order Now</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <p class="hero-eyebrow fade-up">Millinery &amp; Fashion Accessories · Accra</p>
+    <h1 class="hero-title fade-up delay-1">Crown Your<br><em>Elegance</em></h1>
+    <div class="gold-line fade-up delay-2"></div>
+    <p class="hero-sub fade-up delay-2">Bespoke fascinators, hats &amp; accessories<br>crafted for the modern African woman.</p>
+    <p class="hero-desc fade-up delay-3">Every piece tells a story of artistry and heritage. From racing day fascinators to church hats and bridal accessories — we create headwear as bold and beautiful as you are.</p>
+    <div class="hero-btns fade-up delay-4">
+      <a href="collection.html" class="btn-primary">View Collection</a>
+      <a href="contact.html" class="btn-outline">Book a Consultation</a>
+    </div>
+    <span class="hero-since">Est. 2014 · Accra, Ghana</span>
+  </div>
+  <div class="hero-right">
+    <div class="hero-mosaic">
+      <img src="images/img_01_Gold_fascinator.jpg" alt="Gold fascinator">
+      <img src="images/img_02_Red_hat_ensemble.jpg" alt="Red hat ensemble">
+      <img src="images/img_03_Pink_fascinator.jpg" alt="Pink fascinator">
+      <img src="images/img_04_Orange_hat.jpg" alt="Orange hat">
+    </div>
+    <div class="hero-overlay"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-inner">
+    <span class="marquee-item">Bespoke Fascinators</span><span class="marquee-dot"> ✦ </span>
+    <span class="marquee-item">Church Hats</span><span class="marquee-dot"> ✦ </span>
+    <span class="marquee-item">Bridal Accessories</span><span class="marquee-dot"> ✦ </span>
+    <span class="marquee-item">Race Day Style</span><span class="marquee-dot"> ✦ </span>
+    <span class="marquee-item">Custom Orders Welcome</span><span class="marquee-dot"> ✦ </span>
+    <span class="marquee-item">Made in Accra</span><span class="marquee-dot"> ✦ </span>
+    <span class="marquee-item">Since 2014</span><span class="marquee-dot"> ✦ </span>
+    <span class="marquee-item">Bespoke Fascinators</span><span class="marquee-dot"> ✦ </span>
+    <span class="marquee-item">Church Hats</span><span class="marquee-dot"> ✦ </span>
+    <span class="marquee-item">Bridal Accessories</span><span class="marquee-dot"> ✦ </span>
+    <span class="marquee-item">Race Day Style</span><span class="marquee-dot"> ✦ </span>
+    <span class="marquee-item">Custom Orders Welcome</span><span class="marquee-dot"> ✦ </span>
+    <span class="marquee-item">Made in Accra</span><span class="marquee-dot"> ✦ </span>
+    <span class="marquee-item">Since 2014</span><span class="marquee-dot"> ✦ </span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat-item">
+    <div class="stat-num">500+</div>
+    <div class="stat-label">Pieces Created</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">10+</div>
+    <div class="stat-label">Years in Business</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Bespoke</div>
+  </div>
+</div>
+
+<!-- FEATURED COLLECTION -->
+<div class="featured">
+  <div class="featured-header">
+    <div>
+      <span class="section-label">Signature Pieces</span>
+      <h2 class="section-title">The <em>Collection</em></h2>
+    </div>
+    <a href="collection.html" class="btn-outline">View All</a>
+  </div>
+  <div class="featured-grid">
+    <a href="collection.html" class="feat-card">
+      <img src="images/img_07_Gold_fascinator_headpiece.jpg" alt="Golden Sunburst Fascinator">
+      <div class="feat-overlay">
+        <div class="feat-cat">Signature</div>
+        <div class="feat-name">Golden Sunburst Fascinator</div>
+        <div class="feat-cta">Enquire →</div>
+      </div>
+    </a>
+    <a href="collection.html" class="feat-card">
+      <img src="images/img_08_Purple_floral_headpiece.jpg" alt="Violet Garden">
+      <div class="feat-overlay">
+        <div class="feat-cat">Race Day</div>
+        <div class="feat-name">Violet Garden</div>
+        <div class="feat-cta">Enquire →</div>
+      </div>
+    </a>
+    <a href="collection.html" class="feat-card">
+      <img src="images/img_09_Red_feather_hat.jpg" alt="Crimson Masquerade">
+      <div class="feat-overlay">
+        <div class="feat-cat">Occasion</div>
+        <div class="feat-name">Crimson Masquerade</div>
+        <div class="feat-cta">Enquire →</div>
+      </div>
+    </a>
+  </div>
+  <div style="text-align:center; margin-top:3rem;">
+    <a href="collection.html" class="btn-primary">See Full Collection</a>
+  </div>
+</div>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial">
+  <div class="stars">★ ★ ★ ★ ★</div>
+  <p class="quote-text">"Accents &amp; Curves made my fascinator for my daughter's wedding — it was the crown jewel of my entire outfit. Everyone wanted to know where I got it. Absolutely stunning work."</p>
+  <p class="quote-author">— Abena M., Accra</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">ACCENTS &amp; CURVES</div>
+  <div class="footer-tagline">Crown yourself with elegance.</div>
+  <div class="footer-copy">© 2025 Accents &amp; Curves. Est. 2014 · Accra, Ghana</div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/233206177346?text=Hello%2C%20I%20saw%20your%20website%20and%20I%27m%20interested%20in%20a%20piece%20from%20Accents%20%26%20Curves!" class="wa-float" title="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.570-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+  // Hamburger menu
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+    document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+  });
+
+  // Close on link click
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+
+  // Scroll animation
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.feat-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>

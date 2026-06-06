@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | Accents & Curves</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  /* ── CONTACT LAYOUT ── */
+  .contact-section {
+    background: var(--dark);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+    padding: 7rem 6rem;
+  }
+
+  /* INFO SIDE */
+  .contact-info-block { margin-bottom: 2.5rem; }
+  .contact-info-block .label {
+    font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.5rem;
+  }
+  .contact-info-block .value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem; color: var(--cream); line-height: 1.7;
+  }
+  .contact-info-block a { color: var(--cream); text-decoration: none; transition: color 0.3s; }
+  .contact-info-block a:hover { color: var(--gold); }
+
+  .social-row { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 3rem; }
+  .social-btn {
+    font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase;
+    border: 1px solid rgba(201,168,76,0.3); color: rgba(250,246,238,0.5);
+    padding: 0.6rem 1.4rem; text-decoration: none; transition: all 0.3s;
+    display: inline-block;
+  }
+  .social-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* MAP EMBED (placeholder) */
+  .map-placeholder {
+    margin-top: 3rem;
+    background: rgba(201,168,76,0.05);
+    border: 1px solid rgba(201,168,76,0.15);
+    height: 200px;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 0.8rem;
+  }
+  .map-placeholder p {
+    font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: rgba(201,168,76,0.5);
+  }
+  .map-placeholder a {
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); text-decoration: none;
+    border-bottom: 1px solid rgba(201,168,76,0.4); padding-bottom: 0.1rem;
+  }
+
+  /* FORM SIDE */
+  .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .form-field { display: flex; flex-direction: column; gap: 0.5rem; }
+  .form-field label {
+    font-size: 0.62rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: rgba(250,246,238,0.4);
+  }
+  .form-field input,
+  .form-field select,
+  .form-field textarea {
+    background: rgba(201,168,76,0.05);
+    border: 1px solid rgba(201,168,76,0.15);
+    color: var(--cream); padding: 1rem;
+    font-family: 'Raleway', sans-serif; font-size: 0.88rem;
+    outline: none; transition: border-color 0.3s; resize: none;
+    -webkit-appearance: none;
+  }
+  .form-field input:focus,
+  .form-field select:focus,
+  .form-field textarea:focus { border-color: var(--gold); }
+  .form-field select option { background: var(--dark); }
+  .form-field input::placeholder,
+  .form-field textarea::placeholder { color: rgba(250,246,238,0.2); }
+
+  /* WHATSAPP ALT */
+  .wa-alt {
+    background: var(--dark-2);
+    padding: 5rem 6rem;
+    text-align: center;
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+  .wa-alt p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-style: italic;
+    color: rgba(250,246,238,0.7); margin-bottom: 2rem;
+  }
+  .wa-big-btn {
+    display: inline-flex; align-items: center; gap: 0.8rem;
+    background: #25D366; color: white;
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase;
+    padding: 1rem 2.5rem; text-decoration: none;
+    transition: opacity 0.3s;
+  }
+  .wa-big-btn:hover { opacity: 0.9; }
+  .wa-big-btn svg { width: 20px; height: 20px; fill: white; flex-shrink: 0; }
+
+  /* HOURS */
+  .hours-section {
+    background: var(--dark);
+    padding: 5rem 6rem;
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+  .hours-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 3rem;
+  }
+  .hours-card {
+    padding: 2.5rem;
+    background: rgba(201,168,76,0.03);
+    border: 1px solid rgba(201,168,76,0.1);
+    text-align: center;
+  }
+  .hours-day {
+    font-family: 'Cinzel', serif; font-size: 0.85rem;
+    color: var(--gold); letter-spacing: 0.1em; margin-bottom: 0.6rem;
+  }
+  .hours-time {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; color: var(--cream);
+  }
+  .hours-note {
+    font-size: 0.72rem; color: rgba(250,246,238,0.35);
+    margin-top: 0.4rem;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .contact-section {
+      grid-template-columns: 1fr;
+      gap: 3rem; padding: 4rem 1.5rem;
+    }
+    .form-row { grid-template-columns: 1fr; }
+    .wa-alt { padding: 4rem 1.5rem; }
+    .hours-section { padding: 4rem 1.5rem; }
+    .hours-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">ACCENTS <span>&amp;</span> CURVES</a>
+  <ul class="nav-links">
+    <li><a href="about.html">Our Story</a></li>
+    <li><a href="collection.html">Collection</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Order Now</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html">Home</a>
+  <div class="mobile-divider"></div>
+  <a href="about.html">Our Story</a>
+  <a href="collection.html">Collection</a>
+  <a href="services.html">Services</a>
+  <a href="contact.html">Contact</a>
+  <div class="mobile-divider"></div>
+  <a href="contact.html" class="mobile-cta">Order Now</a>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <span class="page-hero-label">Get in Touch</span>
+  <h1 class="page-hero-title">Let's Create<br><em>Something</em> Beautiful</h1>
+  <p class="page-hero-sub">Ready for a piece that's uniquely yours? We'd love to hear from you.</p>
+</div>
+
+<!-- CONTACT MAIN -->
+<section class="contact-section">
+  <!-- INFO -->
+  <div>
+    <span class="section-label">Find Us</span>
+    <h2 class="section-title">We're Based<br>in <em>Accra</em></h2>
+    <div class="gold-line"></div>
+    <p class="section-body" style="margin-bottom:3rem;">Whether you want to commission a custom piece, visit our showroom, or simply ask a question — we're here and happy to help.</p>
+
+    <div class="contact-info-block">
+      <div class="label">Visit Us</div>
+      <div class="value">Tetteh Okuley Avenue<br>Accra, Ghana</div>
+    </div>
+    <div class="contact-info-block">
+      <div class="label">Call or WhatsApp</div>
+      <div class="value"><a href="tel:+233206177346">020 617 7346</a></div>
+    </div>
+    <div class="contact-info-block">
+      <div class="label">Email Us</div>
+      <div class="value"><a href="mailto:info@accentsandcurves.com">info@accentsandcurves.com</a></div>
+    </div>
+
+    <div class="social-row">
+      <a href="https://wa.me/233206177346?text=Hello%2C%20I%20saw%20your%20website%20and%20I%27m%20interested%20in%20a%20piece!" class="social-btn">WhatsApp</a>
+      <a href="mailto:info@accentsandcurves.com" class="social-btn">Email Us</a>
+    </div>
+
+    <div class="map-placeholder">
+      <p>Tetteh Okuley Avenue, Accra</p>
+      <a href="https://maps.google.com/?q=Tetteh+Okuley+Avenue+Accra+Ghana" target="_blank">Open in Google Maps →</a>
+    </div>
+  </div>
+
+  <!-- FORM -->
+  <div>
+    <span class="section-label">Send a Message</span>
+    <h2 class="section-title" style="margin-bottom:2rem;">Tell Us About<br>Your <em>Vision</em></h2>
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-field">
+          <label>First Name</label>
+          <input type="text" placeholder="Ama" required>
+        </div>
+        <div class="form-field">
+          <label>Last Name</label>
+          <input type="text" placeholder="Asante" required>
+        </div>
+      </div>
+      <div class="form-field">
+        <label>Email Address</label>
+        <input type="email" placeholder="your@email.com" required>
+      </div>
+      <div class="form-field">
+        <label>Phone / WhatsApp</label>
+        <input type="tel" placeholder="020 XXX XXXX">
+      </div>
+      <div class="form-field">
+        <label>I'm interested in</label>
+        <select>
+          <option value="">Select a service...</option>
+          <option>Bespoke Fascinator</option>
+          <option>Church / Event Hat</option>
+          <option>Race Day Piece</option>
+          <option>Bridal Accessories</option>
+          <option>Ready-to-Wear</option>
+          <option>Group / Corporate Order</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Tell us about your occasion</label>
+        <textarea rows="5" placeholder="Share details about your event, preferred colours, style, or anything else that inspires you..."></textarea>
+      </div>
+      <button type="submit" class="btn-primary" style="width:100%; text-align:center; padding:1.1rem; font-size:0.75rem; cursor:pointer; border:none;">
+        Send Enquiry →
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- WHATSAPP ALT -->
+<div class="wa-alt">
+  <p>Prefer to chat directly? Send us a WhatsApp message.</p>
+  <a href="https://wa.me/233206177346?text=Hello%2C%20I%20saw%20your%20website%20and%20I%27m%20interested%20in%20a%20piece%20from%20Accents%20%26%20Curves!" class="wa-big-btn">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.570-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Chat on WhatsApp
+  </a>
+</div>
+
+<!-- OPENING HOURS -->
+<section class="hours-section">
+  <span class="section-label">Showroom Hours</span>
+  <h2 class="section-title">When to <em>Visit</em></h2>
+  <div class="hours-grid">
+    <div class="hours-card">
+      <div class="hours-day">Monday – Friday</div>
+      <div class="hours-time">9:00 AM – 6:00 PM</div>
+      <div class="hours-note">Walk-ins welcome</div>
+    </div>
+    <div class="hours-card">
+      <div class="hours-day">Saturday</div>
+      <div class="hours-time">10:00 AM – 4:00 PM</div>
+      <div class="hours-note">Appointment preferred</div>
+    </div>
+    <div class="hours-card">
+      <div class="hours-day">Sunday</div>
+      <div class="hours-time">By Appointment</div>
+      <div class="hours-note">WhatsApp to book</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">ACCENTS &amp; CURVES</div>
+  <div class="footer-tagline">Crown yourself with elegance.</div>
+  <div class="footer-copy">© 2025 Accents &amp; Curves. Est. 2014 · Accra, Ghana</div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/233206177346?text=Hello%2C%20I%20saw%20your%20website%20and%20I%27m%20interested%20in%20a%20piece%20from%20Accents%20%26%20Curves!" class="wa-float" title="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.570-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+    document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+  });
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type="submit"]');
+    btn.textContent = "Message Sent! We'll be in touch shortly ✓";
+    btn.style.background = '#2C8A4A';
+    btn.style.color = 'white';
+    setTimeout(() => {
+      btn.textContent = 'Send Enquiry →';
+      btn.style.background = '';
+      btn.style.color = '';
+      e.target.reset();
+    }, 4000);
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Collection | Accents & Curves</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  /* ── FILTER BAR ── */
+  .filter-bar {
+    background: var(--dark-2);
+    padding: 1.5rem 6rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+  }
+  .filter-btn {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+    background: transparent; color: rgba(250,246,238,0.5);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 0.5rem 1.2rem; cursor: pointer;
+    transition: all 0.3s;
+  }
+  .filter-btn:hover,
+  .filter-btn.active {
+    background: var(--gold); color: var(--dark);
+    border-color: var(--gold);
+  }
+
+  /* ── COLLECTION GRID ── */
+  .collection-section {
+    background: var(--dark-2);
+    padding: 5rem 6rem 7rem;
+  }
+
+  /* Editorial layout: row 1 = 1 big + 2 stacked; row 2 = 3 equal */
+  .collection-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr;
+    grid-template-rows: 380px 380px;
+    gap: 6px;
+    margin-top: 3rem;
+  }
+
+  /* Card 1 spans both rows on the left */
+  .collection-card:nth-child(1) {
+    grid-row: 1 / 3;
+  }
+
+  .collection-card {
+    position: relative; overflow: hidden; cursor: pointer;
+    text-decoration: none; display: block;
+  }
+  .collection-card img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.7s ease; display: block;
+  }
+  .collection-card:hover img { transform: scale(1.06); }
+
+  /* Overlay — always visible at bottom, intensifies on hover */
+  .card-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(26,18,8,0.88) 0%, rgba(26,18,8,0.1) 45%, transparent 65%);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 1.6rem;
+    transition: background 0.4s;
+  }
+  .collection-card:hover .card-overlay {
+    background: linear-gradient(to top, rgba(26,18,8,0.97) 0%, rgba(26,18,8,0.3) 55%, transparent 75%);
+  }
+  .card-cat {
+    font-size: 0.58rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.35rem;
+  }
+  .card-name {
+    font-family: 'Cinzel', serif; font-size: 1rem; color: var(--cream); line-height: 1.3;
+  }
+  .card-cta {
+    margin-top: 0.6rem; font-size: 0.62rem; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--gold);
+    opacity: 0; transform: translateY(4px);
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .collection-card:hover .card-cta { opacity: 1; transform: translateY(0); }
+
+  /* ── CUSTOM ORDER BANNER ── */
+  .custom-banner {
+    background: var(--dark-3);
+    padding: 6rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .custom-banner-text .section-title { margin-bottom: 1.2rem; }
+  .custom-banner-text .section-body { margin-bottom: 2.5rem; }
+  .custom-steps {
+    display: flex; flex-direction: column; gap: 1.5rem;
+  }
+  .custom-step {
+    display: flex; gap: 1.5rem; align-items: flex-start;
+  }
+  .step-num {
+    font-family: 'Cinzel', serif; font-size: 1.8rem;
+    color: rgba(201,168,76,0.3); line-height: 1; flex-shrink: 0;
+    width: 2.5rem;
+  }
+  .step-body .step-title {
+    font-family: 'Cinzel', serif; font-size: 0.9rem;
+    color: var(--cream); margin-bottom: 0.3rem;
+  }
+  .step-body .step-desc {
+    font-size: 0.82rem; line-height: 1.7;
+    color: rgba(250,246,238,0.45);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .filter-bar { padding: 1.2rem 1.5rem; }
+    .collection-section { padding: 3rem 1.5rem 5rem; }
+
+    /* Tablet: 2 even columns, 3 rows, all equal */
+    .collection-grid {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: repeat(3, 280px);
+    }
+    .collection-card:nth-child(1) {
+      grid-row: auto;
+    }
+    .custom-banner { grid-template-columns: 1fr; padding: 4rem 1.5rem; gap: 3rem; }
+  }
+
+  @media (max-width: 540px) {
+    /* Mobile: single column, consistent height */
+    .collection-grid {
+      grid-template-columns: 1fr;
+      grid-template-rows: repeat(6, 300px);
+      gap: 4px;
+    }
+    .collection-card:nth-child(1) { grid-row: auto; }
+    .card-overlay { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">ACCENTS <span>&amp;</span> CURVES</a>
+  <ul class="nav-links">
+    <li><a href="about.html">Our Story</a></li>
+    <li><a href="collection.html" class="active">Collection</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Order Now</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html">Home</a>
+  <div class="mobile-divider"></div>
+  <a href="about.html">Our Story</a>
+  <a href="collection.html">Collection</a>
+  <a href="services.html">Services</a>
+  <a href="contact.html">Contact</a>
+  <div class="mobile-divider"></div>
+  <a href="contact.html" class="mobile-cta">Order Now</a>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <span class="page-hero-label">Signature Pieces</span>
+  <h1 class="page-hero-title">The <em>Collection</em></h1>
+  <p class="page-hero-sub">Each piece is one of a kind — handcrafted to crown the women who wear them.</p>
+</div>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <button class="filter-btn active" data-filter="all">All Pieces</button>
+  <button class="filter-btn" data-filter="signature">Signature</button>
+  <button class="filter-btn" data-filter="race">Race Day</button>
+  <button class="filter-btn" data-filter="church">Church &amp; Events</button>
+  <button class="filter-btn" data-filter="bridal">Bridal</button>
+  <button class="filter-btn" data-filter="statement">Statement</button>
+</div>
+
+<!-- COLLECTION -->
+<section class="collection-section">
+  <div style="max-width: 560px;">
+    <p class="section-body">Browse our signature collection below. Every piece shown is available to inspire your custom order — or enquire directly to commission something made entirely for you.</p>
+  </div>
+  <div class="collection-grid">
+    <a href="contact.html" class="collection-card" data-cat="signature">
+      <img src="images/img_07_Gold_fascinator_headpiece.jpg" alt="Golden Sunburst Fascinator">
+      <div class="card-overlay">
+        <div class="card-cat">Signature</div>
+        <div class="card-name">Golden Sunburst Fascinator</div>
+        <div class="card-cta">Enquire →</div>
+      </div>
+    </a>
+    <a href="contact.html" class="collection-card" data-cat="race">
+      <img src="images/img_08_Purple_floral_headpiece.jpg" alt="Violet Garden">
+      <div class="card-overlay">
+        <div class="card-cat">Race Day</div>
+        <div class="card-name">Violet Garden</div>
+        <div class="card-cta">Enquire →</div>
+      </div>
+    </a>
+    <a href="contact.html" class="collection-card" data-cat="occasion">
+      <img src="images/img_09_Red_feather_hat.jpg" alt="Crimson Masquerade">
+      <div class="card-overlay">
+        <div class="card-cat">Occasion</div>
+        <div class="card-name">Crimson Masquerade</div>
+        <div class="card-cta">Enquire →</div>
+      </div>
+    </a>
+    <a href="contact.html" class="collection-card" data-cat="church">
+      <img src="images/img_10_Pink_fascinator.jpg" alt="Blushing Peony">
+      <div class="card-overlay">
+        <div class="card-cat">Church &amp; Events</div>
+        <div class="card-name">Blushing Peony</div>
+        <div class="card-cta">Enquire →</div>
+      </div>
+    </a>
+    <a href="contact.html" class="collection-card" data-cat="bridal">
+      <img src="images/img_11_Green_dress_hat.jpg" alt="Emerald Dream">
+      <div class="card-overlay">
+        <div class="card-cat">Bridal</div>
+        <div class="card-name">Emerald Dream</div>
+        <div class="card-cta">Enquire →</div>
+      </div>
+    </a>
+    <a href="contact.html" class="collection-card" data-cat="statement">
+      <img src="images/img_12_Orange_feather_hat.jpg" alt="Amber Flame">
+      <div class="card-overlay">
+        <div class="card-cat">Statement</div>
+        <div class="card-name">Amber Flame</div>
+        <div class="card-cta">Enquire →</div>
+      </div>
+    </a>
+  </div>
+  <div style="text-align:center; margin-top:3.5rem;">
+    <a href="contact.html" class="btn-primary">Order a Custom Piece</a>
+  </div>
+</section>
+
+<!-- CUSTOM ORDER -->
+<section class="custom-banner">
+  <div class="custom-banner-text">
+    <span class="section-label">Bespoke Service</span>
+    <h2 class="section-title">Don't See What<br>You're Looking For? <em>Let's Create It.</em></h2>
+    <p class="section-body">Every piece in the collection started as a conversation. Tell us your event, your outfit, your vision — and we'll design something that's unmistakably you.</p>
+    <a href="contact.html" class="btn-primary" style="margin-top:1rem;">Start a Custom Order</a>
+  </div>
+  <div class="custom-steps">
+    <div class="custom-step">
+      <div class="step-num">01</div>
+      <div class="step-body">
+        <div class="step-title">Reach Out</div>
+        <p class="step-desc">Send us a message via WhatsApp, email, or the contact form with details about your event and style preferences.</p>
+      </div>
+    </div>
+    <div class="custom-step">
+      <div class="step-num">02</div>
+      <div class="step-body">
+        <div class="step-title">Consultation</div>
+        <p class="step-desc">We discuss your vision, take measurements if needed, and agree on materials, colours, and a timeline.</p>
+      </div>
+    </div>
+    <div class="custom-step">
+      <div class="step-num">03</div>
+      <div class="step-body">
+        <div class="step-title">Creation</div>
+        <p class="step-desc">Our milliner crafts your piece by hand, with updates along the way so you know exactly what to expect.</p>
+      </div>
+    </div>
+    <div class="custom-step">
+      <div class="step-num">04</div>
+      <div class="step-body">
+        <div class="step-title">Crown Yourself</div>
+        <p class="step-desc">Your finished piece is ready. Collect from our Accra showroom or arrange delivery. Then wear it with pride.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">ACCENTS &amp; CURVES</div>
+  <div class="footer-tagline">Crown yourself with elegance.</div>
+  <div class="footer-copy">© 2025 Accents &amp; Curves. Est. 2014 · Accra, Ghana</div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/233206177346?text=Hello%2C%20I%20saw%20your%20website%20and%20I%27m%20interested%20in%20a%20piece%20from%20Accents%20%26%20Curves!" class="wa-float" title="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.570-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+    document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+  });
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+</script>
+</body>
+</html>
